@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>橘咕的微光 EP01《它胸前挂着一块“石头”》· 直播授课全流程拆解</title>
+<style>
+  :root {
+    --bg: #0C0F14;
+    --bg-2: #121620;
+    --bg-3: #181D29;
+    --line: rgba(255, 255, 255, 0.085);
+    --line-strong: rgba(240, 168, 84, 0.34);
+    --text: #F2EFEA;
+    --text-2: #C2BCB3;
+    --text-3: #838996;
+    --amber: #F0A854;
+    --amber-hi: #F8CA8B;
+    --amber-dim: rgba(240, 168, 84, 0.13);
+    --mint: #6CC4A5;
+    --mint-dim: rgba(108, 196, 165, 0.13);
+    --coral: #E67A68;
+    --coral-dim: rgba(230, 122, 104, 0.13);
+    --blue: #74A9E8;
+    --blue-dim: rgba(116, 169, 232, 0.13);
+    --r: 14px;
+    --r-lg: 20px;
+    --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1000px 560px at 84% -6%, rgba(240, 168, 84, 0.11), transparent 62%),
+      radial-gradient(820px 460px at 8% 12%, rgba(108, 196, 165, 0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 36px; }
+
+  /* 顶部极简导航 */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(12, 15, 20, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1220px; margin: 0 auto; padding: 12px 36px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand-dot {
+    width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid var(--amber); flex-shrink: 0;
+    box-shadow: 0 0 16px rgba(240, 168, 84, 0.25);
+  }
+  .brand-dot img { width: 100%; height: 100%; object-fit: cover; object-position: 18% 45%; }
+  .brand-name { font-size: 14px; font-weight: 700; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11.5px; color: var(--text-3); }
+
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav a {
+    text-decoration: none; color: var(--text-2); font-size: 12.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: 999px; transition: all .2s;
+  }
+  .nav a:hover { color: var(--amber-hi); background: rgba(240, 168, 84, 0.11); }
+
+  /* Hero */
+  .hero { padding: 60px 0 46px; border-bottom: 1px solid var(--line); }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 48px; align-items: center;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--amber); font-weight: 600; margin-bottom: 16px;
+  }
+  .kicker::before { content: ""; width: 22px; height: 1.5px; background: var(--amber); }
+
+  .hero h1 {
+    margin: 0 0 16px;
+    font-family: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+    font-size: 42px; font-weight: 700; line-height: 1.24; letter-spacing: -0.4px;
+    color: #FFFDF9;
+  }
+  .hero h1 span { color: var(--amber-hi); }
+  .hero-lead {
+    margin: 0 0 28px; font-size: 16px; color: var(--text-2); max-width: 630px; line-height: 1.82;
+  }
+  .hero-lead b { color: var(--text); font-weight: 600; }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    padding-top: 22px; border-top: 1px solid var(--line);
+  }
+  .metric .n {
+    font-size: 27px; font-weight: 700; color: var(--amber-hi);
+    font-variant-numeric: tabular-nums; line-height: 1.15;
+  }
+  .metric .l { font-size: 12px; color: var(--text-3); margin-top: 5px; }
+
+  .poster {
+    position: relative; border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 28px 66px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255,255,255,0.04);
+    aspect-ratio: 3/4; background: #000; cursor: zoom-in;
+    max-width: 310px; justify-self: end; width: 100%;
+  }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+  .poster:hover img { transform: scale(1.025); }
+  .poster-tag {
+    position: absolute; left: 12px; right: 12px; bottom: 12px;
+    padding: 9px 13px; border-radius: 10px;
+    background: rgba(12, 15, 20, 0.78); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between;
+  }
+  .poster-tag strong { color: var(--amber-hi); font-weight: 600; }
+
+  /* 通用章节 */
+  section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .sec-no {
+    font-size: 12px; letter-spacing: 2.2px; color: var(--amber); font-weight: 700;
+    margin-bottom: 8px; display: block;
+  }
+  .sec-title {
+    margin: 0; font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 30px; font-weight: 700; color: #FFFDF9; letter-spacing: -0.2px;
+  }
+  .sec-note {
+    margin: 0; max-width: 470px; font-size: 14px; color: var(--text-3); line-height: 1.65;
+  }
+
+  /* 讲解路线图 */
+  .roadmap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 30px; }
+  .rm {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 16px 16px 14px; text-decoration: none; color: inherit; transition: all .2s;
+  }
+  .rm:hover { border-color: var(--line-strong); transform: translateY(-2px); background: var(--bg-3); }
+  .rm .idx { font-size: 11px; color: var(--amber); font-weight: 700; letter-spacing: 1px; }
+  .rm h4 { margin: 6px 0 4px; font-size: 14.5px; color: var(--text); }
+  .rm p { margin: 0; font-size: 12px; color: var(--text-3); line-height: 1.5; }
+
+  /* 放映室（适配 16:9 横屏成片） */
+  .screening {
+    display: grid; grid-template-columns: 1.58fr 1fr; gap: 24px; align-items: stretch;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .monitor {
+    background: #05070A; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.09);
+    display: flex; flex-direction: column;
+  }
+  .monitor-top {
+    padding: 10px 15px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 12px; color: var(--text-3);
+  }
+  .rec-dot {
+    display: inline-flex; align-items: center; gap: 7px; color: var(--amber-hi); font-weight: 600;
+  }
+  .rec-dot::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+  }
+  .monitor video {
+    width: 100%; aspect-ratio: 16/9; display: block; background: #000;
+    object-fit: contain;
+  }
+  .monitor-foot {
+    padding: 12px 15px; font-size: 13px; color: var(--text-2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.015);
+  }
+
+  .reel-list { display: flex; flex-direction: column; gap: 9px; justify-content: space-between; }
+  .reel-head { font-size: 12px; color: var(--text-3); letter-spacing: 1px; margin-bottom: 2px; }
+  .reel-btn {
+    width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+    background: rgba(255,255,255,0.025); color: var(--text);
+    border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px;
+    display: flex; align-items: center; gap: 12px; transition: all .2s;
+  }
+  .reel-btn:hover { border-color: var(--line-strong); background: rgba(240, 168, 84, 0.06); }
+  .reel-btn.active {
+    background: var(--amber-dim); border-color: var(--amber);
+    box-shadow: inset 3px 0 0 var(--amber);
+  }
+  .reel-badge {
+    flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--amber-hi);
+    background: rgba(240, 168, 84, 0.14); padding: 4px 8px; border-radius: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .reel-btn.full-btn .reel-badge {
+    background: var(--mint-dim); color: var(--mint);
+  }
+  .reel-meta b { display: block; font-size: 13.5px; color: var(--text); margin-bottom: 2px; }
+  .reel-meta span { font-size: 12px; color: var(--text-3); line-height: 1.45; display: block; }
+
+  /* 10 帧成片胶片条 */
+  .strip-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 26px 0 12px;
+  }
+  .strip-head h4 { margin: 0; font-size: 14px; color: var(--text-2); font-weight: 600; }
+  .strip-head span { font-size: 12px; color: var(--text-3); }
+  .filmstrip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .frame-cell {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; cursor: zoom-in; transition: all .2s;
+  }
+  .frame-cell:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .frame-cell img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .frame-cap {
+    padding: 7px 10px; font-size: 11.5px; color: var(--text-2);
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .frame-cap em { font-style: normal; color: var(--amber); font-weight: 700; font-size: 11px; }
+
+  /* 通用面板卡片 */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .panel {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 22px 24px;
+  }
+  .panel h3 {
+    margin: 0 0 10px; font-size: 17px; color: #FFFDF9;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px;
+    border-radius: 6px; letter-spacing: 0.4px;
+  }
+  .tag-amber { background: var(--amber-dim); color: var(--amber-hi); }
+  .tag-mint { background: var(--mint-dim); color: var(--mint); }
+  .tag-coral { background: var(--coral-dim); color: var(--coral); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+
+  .panel p { margin: 0 0 10px; font-size: 14px; color: var(--text-2); line-height: 1.75; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--text); }
+
+  /* 六幕情绪与色温曲线 */
+  .acts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11px; margin-bottom: 24px; }
+  .act {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 15px 14px; position: relative; overflow: hidden;
+  }
+  .act::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  }
+  .act.c1::before { background: #7E92A8; }
+  .act.c2::before { background: #E3A75E; }
+  .act.c3::before { background: #4F7EC9; }
+  .act.c4::before { background: #E67A68; }
+  .act.c5::before { background: #6CC4A5; }
+  .act.c6::before { background: #F5B841; }
+  .act .t { font-size: 11px; color: var(--amber); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .act h4 { margin: 6px 0 6px; font-size: 14.5px; color: var(--text); }
+  .act p { margin: 0 0 8px; font-size: 12px; color: var(--text-2); line-height: 1.55; }
+  .act .tone {
+    font-size: 11px; color: var(--text-3); padding-top: 7px; border-top: 1px dashed var(--line);
+  }
+
+  /* 可折叠原稿抽屉 */
+  details.drawer {
+    margin-top: 20px; background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: var(--r); overflow: hidden;
+  }
+  details.drawer summary {
+    padding: 14px 20px; cursor: pointer; font-size: 14px; font-weight: 600;
+    color: var(--amber-hi); list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    user-select: none;
+  }
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after { content: "展开原文 ▾"; font-size: 12px; color: var(--text-3); font-weight: 500; }
+  details.drawer[open] summary::after { content: "收起原文 ▴"; color: var(--amber); }
+  .drawer-body {
+    padding: 18px 22px 22px; border-top: 1px solid var(--line);
+    background: #0A0D12; font-size: 13.5px; color: var(--text-2);
+    line-height: 1.85; white-space: pre-wrap;
+    font-family: "SF Mono", "PingFang SC", Menlo, monospace;
+    max-height: 520px; overflow-y: auto;
+  }
+
+  /* 九维分镜公式 */
+  .nine-d { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .d-item {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .d-num {
+    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+    background: var(--amber-dim); color: var(--amber-hi);
+    font-size: 12px; font-weight: 700; display: grid; place-items: center;
+  }
+  .d-item b { display: block; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .d-item span { font-size: 12.5px; color: var(--text-3); line-height: 1.55; display: block; }
+
+  /* 4 个关键镜头实景拆解 */
+  .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .shot-box {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .shot-box img {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: zoom-in;
+    border-bottom: 1px solid var(--line);
+  }
+  .shot-info { padding: 18px 20px; }
+  .shot-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; }
+  .shot-info h4 { margin: 0 0 8px; font-size: 16px; color: #FFFDF9; }
+  .shot-info p { margin: 0 0 10px; font-size: 13.5px; color: var(--text-2); line-height: 1.68; }
+  .shot-why {
+    font-size: 12.5px; color: var(--amber-hi); background: var(--amber-dim);
+    border-left: 2.5px solid var(--amber); padding: 9px 12px; border-radius: 0 8px 8px 0;
+    line-height: 1.6;
+  }
+
+  /* 资产取舍矩阵 */
+  .dec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
+  .dec { border-radius: var(--r); padding: 20px 22px; border: 1px solid var(--line); }
+  .dec.must { background: rgba(108, 196, 165, 0.06); border-color: rgba(108, 196, 165, 0.25); }
+  .dec.skip { background: rgba(230, 122, 104, 0.055); border-color: rgba(230, 122, 104, 0.22); }
+  .dec h4 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .dec.must h4 { color: var(--mint); }
+  .dec.skip h4 { color: var(--coral); }
+  .dec ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text-2); line-height: 1.82; }
+  .dec li strong { color: var(--text); }
+
+  /* 5段式提示词公式（图片 & 视频共用优雅视觉语言） */
+  .formula { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 26px; }
+  .f-step {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 16px 15px; position: relative;
+  }
+  .f-step .fn { font-size: 11px; color: var(--amber); font-weight: 700; letter-spacing: 0.8px; }
+  .f-step h4 { margin: 6px 0 7px; font-size: 14.5px; color: #FFFDF9; }
+  .f-step p { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.6; }
+
+  /* 资产图集 */
+  .sub-label {
+    font-size: 13.5px; font-weight: 600; color: var(--amber-hi);
+    margin: 26px 0 12px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .sub-label span { font-size: 12px; color: var(--text-3); font-weight: 400; }
+
+  .asset-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .asset-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+  .asset-card {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; cursor: zoom-in; transition: all .2s;
+  }
+  .asset-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .asset-card img {
+    width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #141820;
+  }
+  .asset-cap { padding: 10px 12px; }
+  .asset-cap b { display: block; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .asset-cap span { font-size: 11.5px; color: var(--text-3); line-height: 1.45; display: block; }
+
+  /* 12段视频生成切分总表 */
+  .seg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 24px; }
+  .seg-card {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .seg-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+  }
+  .seg-id { font-size: 12px; font-weight: 700; color: var(--amber-hi); font-family: "SF Mono", Menlo, monospace; }
+  .seg-dur {
+    font-size: 11px; color: var(--mint); background: var(--mint-dim);
+    padding: 2px 7px; border-radius: 99px; font-weight: 600;
+  }
+  .seg-card h5 { margin: 0 0 4px; font-size: 13.5px; color: var(--text); }
+  .seg-card p { margin: 0; font-size: 11.8px; color: var(--text-3); line-height: 1.5; }
+
+  /* 避坑对比卡 */
+  .pit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pit {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 18px 20px;
+  }
+  .pit-bad {
+    font-size: 13px; color: var(--coral); background: var(--coral-dim);
+    padding: 9px 12px; border-radius: 8px; margin: 10px 0 8px; line-height: 1.6;
+  }
+  .pit-fix {
+    font-size: 13px; color: var(--mint); background: var(--mint-dim);
+    padding: 9px 12px; border-radius: 8px; line-height: 1.6;
+  }
+  .pit h4 { margin: 0; font-size: 15.5px; color: #FFFDF9; }
+
+  /* 收尾大师心法 */
+  .master-close {
+    background: linear-gradient(135deg, rgba(240, 168, 84, 0.10), rgba(108, 196, 165, 0.06));
+    border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+    padding: 34px 36px;
+  }
+  .master-close h3 {
+    margin: 0 0 18px; font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 24px; color: var(--amber-hi);
+  }
+  .takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tk {
+    background: rgba(12, 15, 20, 0.62); border: 1px solid var(--line);
+    border-radius: 12px; padding: 17px 18px;
+  }
+  .tk b { display: block; font-size: 14.5px; color: #FFFDF9; margin-bottom: 6px; }
+  .tk p { margin: 0; font-size: 13px; color: var(--text-2); line-height: 1.68; }
+
+  footer {
+    padding: 28px 0 46px; text-align: center; font-size: 12px; color: var(--text-3);
+  }
+
+  /* Lightbox 大图灯箱 */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(5, 7, 10, 0.93); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    padding: 30px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner { max-width: 92vw; max-height: 90vh; text-align: center; }
+  .lightbox-inner img {
+    max-width: 92vw; max-height: 82vh; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 24px 64px rgba(0,0,0,0.7);
+  }
+  .lightbox-cap { margin-top: 12px; font-size: 14px; color: var(--text-2); }
+
+  @media (max-width: 1020px) {
+    .hero-grid, .screening, .grid-2, .shot-grid, .dec-grid, .pit-grid { grid-template-columns: 1fr; }
+    .poster { justify-self: start; }
+    .roadmap, .formula, .filmstrip, .asset-grid-5 { grid-template-columns: repeat(2, 1fr); }
+    .acts, .seg-grid, .asset-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .nine-d, .takeaways { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <div class="brand-dot"><img src="media/assets/characters/CHR-01_v1.jpg" alt="橘咕" /></div>
+      <div>
+        <div class="brand-name">橘咕的微光 · EP01 直播授课台</div>
+        <div class="brand-sub">仓鼠拯救流浪狗 · 从剧本到视频成片全流程拆解</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#s0">00 讲解结构与成片</a>
+      <a href="#s1">01 剧本设计</a>
+      <a href="#s2">02 九维分镜</a>
+      <a href="#s3">03 资产与生图词</a>
+      <a href="#s4">04 视频词与分段</a>
+      <a href="#s5">05 复盘心法</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">AI 萌宠纪实微电影 · 实战全流程拆解</div>
+        <h1>《它胸前挂着一块<span>“石头”</span>》<br/>仓鼠拯救流浪狗 · 从 0 到 1 怎么拍出来</h1>
+        <p class="hero-lead">
+          这不是一份堆满术语的说明书，而是一套可以<b>直接照着复刻的 AI 短片工业化流程</b>。
+          今天我们只讲真实跑通的成片材料：从<b>为什么这样设计剧本</b>、<b>九维分镜怎么锁节奏</b>、<b>27 张资产图怎么做减法</b>，到<b>图片词与 12 段视频词的写法公式</b>，一镜一镜拆给你看。
+        </p>
+        <div class="metrics">
+          <div class="metric"><div class="n">02:14</div><div class="l">2K 最终成片时长（16:9）</div></div>
+          <div class="metric"><div class="n">60 镜</div><div class="l">快切纪实 · 均长 1.67 秒</div></div>
+          <div class="metric"><div class="n">27 张</div><div class="l">锁定资产（15角/7景/5物）</div></div>
+          <div class="metric"><div class="n">12 段</div><div class="l">MAGI-2 互斥状态分段生成</div></div>
+        </div>
+      </div>
+      <div class="poster" onclick="openLightbox('media/cover_3x4.png', 'EP01 官方最终封面 · 胸前巨瘤与术后治愈强烈对照')">
+        <img src="media/cover_3x4.png" alt="橘咕的微光 EP01 最终封面" />
+        <div class="poster-tag"><strong>EP01 最终封面</strong><span>点击放大预览</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00 讲解结构 + 成片放映室 -->
+  <section id="s0">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">00 · STRUCTURE &amp; SCREENING</span>
+        <h2 class="sec-title">直播讲解结构 · 我们是怎么做出来的</h2>
+      </div>
+      <p class="sec-note">先看最终成片建立体感，再顺着真实制作顺序拆解五大环节：先定情绪剧本，再拆九维分镜，再锁资产图，最后分段生成视频。</p>
+    </div>
+
+    <div class="roadmap">
+      <a class="rm" href="#s0"><div class="idx">STEP 00</div><h4>成片放映与切段</h4><p>看 2 分 14 秒完整成片 + 5 个核心高光教学切片</p></a>
+      <a class="rm" href="#s1"><div class="idx">STEP 01</div><h4>剧本设计与底层逻辑</h4><p>怎么做、为什么这样设计、好在哪里（双痛点闭环）</p></a>
+      <a class="rm" href="#s2"><div class="idx">STEP 02</div><h4>九维分镜控节奏</h4><p>60 镜快切 + 180° 轴线 + 核爆泪点 2.4s 留白</p></a>
+      <a class="rm" href="#s3"><div class="idx">STEP 03</div><h4>资产取舍与图片词</h4><p>3-Must/3-Skip 锁 27 图 + 图片提示词五要素写法</p></a>
+      <a class="rm" href="#s4"><div class="idx">STEP 04</div><h4>视频词构成与分段</h4><p>5 段式视频提示词 + 12 段拆法 + V1 实测避坑</p></a>
+    </div>
+
+    <div class="screening">
+      <div class="monitor">
+        <div class="monitor-top">
+          <span class="rec-dot" id="clipTitle">完整成片 · 《它胸前挂着一块“石头”》（02:14）</span>
+          <span id="clipRange">00:00 — 02:14</span>
+        </div>
+        <video id="mainPlayer" controls playsinline preload="metadata" poster="media/frames/f01_street_tumor.jpg" src="media/clips/full_film.mp4"></video>
+        <div class="monitor-foot" id="clipDesc">
+          全片 134 秒实际交付成片（已转 720p H.264 极速播放版，直播投屏零卡顿）。右侧可随时切到 5 个教学高光切片逐段讲解。
+        </div>
+      </div>
+
+      <div class="reel-list">
+        <div class="reel-head">选择直播演示片段（全部切自最终成片）</div>
+
+        <button class="reel-btn full-btn active" onclick="switchClip(this, 'media/clips/full_film.mp4', 'media/frames/f01_street_tumor.jpg', '完整成片 · 《它胸前挂着一块“石头”》（02:14）', '00:00 — 02:14', '先完整播一遍 2 分 14 秒成片，让观众记住：0 说教、4 句短台词、6 段色温与 BGM 起伏如何把人看哭。')">
+          <span class="reel-badge">完整版</span>
+          <div class="reel-meta"><b>▶ 完整最终成片（02:14）</b><span>从街头巨瘤到公园暖阳骑背，一镜到底感受节奏</span></div>
+        </button>
+
+        <button class="reel-btn" onclick="switchClip(this, 'media/clips/clip_01_hook.mp4', 'media/frames/f03_net_twist.jpg', '切片 01 · 黄金 25 秒：巨瘤钩子 × 黑网反转 × 车内递瓜子', '00:00 — 00:25', '教学看点：前 3 秒“挂着石头走不稳”拉满钩子，第 15 秒爸爸举黑网兜制造“坏人抓狗”假悬念，妈妈揭网哽咽瞬间反转，车内橘咕递两颗瓜子彻底融化。')">
+          <span class="reel-badge">00:00</span>
+          <div class="reel-meta"><b>切片 01 · 黄金 25 秒钩子与黑网反转</b><span>巨瘤开场 → 橘咕发现 → 黑网假抓捕 → 递瓜子破冰</span></div>
+        </button>
+
+        <button class="reel-btn" onclick="switchClip(this, 'media/clips/clip_02_bowl.mp4', 'media/frames/f05_bowl_pain.jpg', '切片 02 · 痛点破局：胸瘤顶碗 × 橘咕引导捧手喂肉', '00:29 — 00:49', '教学看点：全片最绝的无声叙事——小狗低头吃饭被胸瘤顶住够不着，橘咕拍手拱肉引导萌萌把肉捧高，静音也能 100% 看懂仓鼠的聪明与温柔。')">
+          <span class="reel-badge">00:29</span>
+          <div class="reel-meta"><b>切片 02 · 胸瘤顶碗痛点与橘咕破局</b><span>零台词纯动作讲清“吃不到 → 仓鼠教人捧手喂”</span></div>
+        </button>
+
+        <button class="reel-btn" onclick="switchClip(this, 'media/clips/clip_03_alarm.mp4', 'media/frames/f06_midnight_alarm.jpg', '切片 03 · 危机升级：凌晨渗血 × 撞翻保温杯急救', '00:49 — 01:07', '教学看点：剧作“受阻再升级”经典用法——10cm 仓鼠先拽爸爸袖口拽不醒，果断冲去撞翻 19cm 金属保温杯制造巨响，小体格撬动大救援！')">
+          <span class="reel-badge">00:49</span>
+          <div class="reel-meta"><b>切片 03 · 凌晨两点渗血与撞杯急救</b><span>拽袖失败 → 撞杯巨响亮灯 → 全家连夜奔赴急诊</span></div>
+        </button>
+
+        <button class="reel-btn" onclick="switchClip(this, 'media/clips/clip_04_tearjerker.mp4', 'media/frames/f07_cone_tears.jpg', '切片 04 · 全片泪点核爆：脖圈蓄泪 × 橘咕隔圈按爪', '01:14 — 01:28', '教学看点：节奏从 1.5s 密集快切骤然放慢到 2.4s 凝视，鼓点抽空只剩大提琴——戴脖圈蓄泪直视镜头 + 橘咕隔圈轻按爪子，情绪瞬间击穿。')">
+          <span class="reel-badge">01:14</span>
+          <div class="reel-meta"><b>切片 04 · 伊丽莎白脖圈蓄泪核爆</b><span>极快骤静留白 2.4 秒 + 橘咕隔圈按爪无声安抚</span></div>
+        </button>
+
+        <button class="reel-btn" onclick="switchClip(this, 'media/clips/clip_05_healing.mp4', 'media/frames/f10_park_ride.jpg', '切片 05 · 痛点双回收与治愈名场面：大口干饭 × 公园骑背', '01:51 — 02:14', '教学看点：前后伏笔双回收——曾经够不着碗现在大口干饭，曾经走不稳现在轻盈领跑，背上还稳稳“骑”着迎风翘呆毛的橘咕！')">
+          <span class="reel-badge">01:51</span>
+          <div class="reel-meta"><b>切片 05 · 大口干饭与公园暖阳骑背</b><span>双痛点彻底释压 + 多宠团圆 + 骑背名场面收尾</span></div>
+        </button>
+      </div>
+    </div>
+
+    <div class="strip-head">
+      <h4>成片 10 帧核心情绪胶片条（全部实抽自最终成片 · 点击放大）</h4>
+      <span>一眼看穿色温从「阴冷灰 → 暗蓝 → 惨白 → 暖金」的电影级推进</span>
+    </div>
+    <div class="filmstrip">
+      <div class="frame-cell" onclick="openLightbox('media/frames/f01_street_tumor.jpg', '00:00 · 第一幕开场：胸前巨瘤沉得连路都走不稳（6000K 阴天冷灰）')">
+        <img src="media/frames/f01_street_tumor.jpg" alt="01 街头巨瘤" />
+        <div class="frame-cap"><span>01 街头巨瘤开场</span><em>00:00</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f02_jugu_find.jpg', '00:12 · 橘咕钻袋冲进灌木墙角，与小石头首次对视')">
+        <img src="media/frames/f02_jugu_find.jpg" alt="02 墙角发现" />
+        <div class="frame-cap"><span>02 灌木墙角发现</span><em>00:12</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f03_net_twist.jpg', '00:15 · 爸爸冷峻举起黑网兜俯冲，制造坏人抓狗假悬念')">
+        <img src="media/frames/f03_net_twist.jpg" alt="03 黑网反转" />
+        <div class="frame-cap"><span>03 黑网兜假悬念</span><em>00:15</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f04_seeds_car.jpg', '00:24 · 车内反转融化：橘咕把两颗瓜子推到发抖的小石头面前')">
+        <img src="media/frames/f04_seeds_car.jpg" alt="04 车内递瓜子" />
+        <div class="frame-cap"><span>04 车内递瓜子</span><em>00:24</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f05_bowl_pain.jpg', '00:30 · 第二幕核心痛点：胸前巨瘤死死顶住白瓷碗沿，低头够不到饭')">
+        <img src="media/frames/f05_bowl_pain.jpg" alt="05 巨瘤顶碗" />
+        <div class="frame-cap"><span>05 巨瘤顶碗痛点</span><em>00:30</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f06_midnight_alarm.jpg', '01:00 · 第三幕高能升级：拽袖叫不醒爸爸，橘咕果断撞翻保温杯亮灯报警')">
+        <img src="media/frames/f06_midnight_alarm.jpg" alt="06 撞杯报警" />
+        <div class="frame-cap"><span>06 撞翻保温杯报警</span><em>01:00</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f07_cone_tears.jpg', '01:18 · 第四幕泪点核爆：5500K 惨白医疗光下，戴脖圈蓄泪直视镜头')">
+        <img src="media/frames/f07_cone_tears.jpg" alt="07 脖圈落泪" />
+        <div class="frame-cap"><span>07 脖圈蓄泪核爆</span><em>01:18</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f08_paw_comfort.jpg', '01:21 · 橘咕隔着透明脖圈轻轻按爪：别怕，你不是一个人')">
+        <img src="media/frames/f08_paw_comfort.jpg" alt="08 隔圈按爪" />
+        <div class="frame-cap"><span>08 橘咕隔圈按爪</span><em>01:21</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f09_eat_recovery.jpg', '01:54 · 第五幕痛点回收：胸前不再有阻碍，埋头大口干饭')">
+        <img src="media/frames/f09_eat_recovery.jpg" alt="09 大口干饭" />
+        <div class="frame-cap"><span>09 术后大口干饭</span><em>01:54</em></div>
+      </div>
+      <div class="frame-cell" onclick="openLightbox('media/frames/f10_park_ride.jpg', '02:03 · 第六幕治愈终章：4500K 公园暖阳栈道，小石头背着橘咕轻盈领跑')">
+        <img src="media/frames/f10_park_ride.jpg" alt="10 公园骑背" />
+        <div class="frame-cap"><span>10 公园暖阳骑背</span><em>02:03</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 剧本拆解 -->
+  <section id="s1">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">01 · SCRIPT ARCHITECTURE</span>
+        <h2 class="sec-title">剧本怎么做 · 为什么这样设计 · 好在哪里</h2>
+      </div>
+      <p class="sec-note">AI 短片最容易死在“口播说教”和“平铺直叙”。这一集能打动人，核心是把 100 秒脚本设计成 6 幕清晰的情绪过山车 + 两组强痛点回收闭环。</p>
+    </div>
+
+    <div class="acts">
+      <div class="act c1">
+        <div class="t">ACT 01 · 00:00–00:25</div>
+        <h4>街头悬念与反转</h4>
+        <p>巨瘤走不稳 → 橘咕发现 → 黑网假抓捕 → 妈妈哽咽反转 → 车内递瓜子</p>
+        <div class="tone">6000K 阴天冷灰 · 孤冷钢琴</div>
+      </div>
+      <div class="act c2">
+        <div class="t">ACT 02 · 00:25–00:49</div>
+        <h4>居家痛点与破局</h4>
+        <p>多宠接纳 → 巨瘤顶碗够不着饭 → 橘咕拱肉教萌萌高捧手心喂食</p>
+        <div class="tone">3000K 暖黄灯 · 轻柔吉他</div>
+      </div>
+      <div class="act c3">
+        <div class="t">ACT 03 · 00:49–01:07</div>
+        <h4>凌晨渗血与报警</h4>
+        <p>凌晨 2 点巨瘤渗血 → 橘咕越狱踩血 → 拽袖失败改撞翻保温杯惊醒爸爸</p>
+        <div class="tone">7500K 暗蓝月光 · 心跳低音</div>
+      </div>
+      <div class="act c4">
+        <div class="t">ACT 04 · 01:07–01:38</div>
+        <h4>医院核爆泪点</h4>
+        <p>剃毛检查 → 戴脖圈蓄泪直视镜头 → 橘咕隔圈按爪 → 全家红灯外守夜</p>
+        <div class="tone">5500K 惨白冷光 · 鼓点抽空</div>
+      </div>
+      <div class="act c5">
+        <div class="t">ACT 05 · 01:38–01:55</div>
+        <h4>术后复苏重燃光</h4>
+        <p>恒温笼睁眼重燃星光 → 回家拆纱布 → 不再顶碗、埋头大口干饭</p>
+        <div class="tone">4800K 清晨日光 · 弦乐回暖</div>
+      </div>
+      <div class="act c6">
+        <div class="t">ACT 06 · 01:55–02:14</div>
+        <h4>暖阳团圆与骑背</h4>
+        <p>全家真笑破冰 → 邀玩鞠躬 → 公园暖阳骑背领跑 → 鼻尖轻碰落字</p>
+        <div class="tone">4500K 午后暖金 · 鼓点全开</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <h3><span class="tag tag-amber">剧本怎么做</span> 95% 视觉动作 + 极简 4 句台词</h3>
+        <p>很多新手写 AI 剧本喜欢堆满旁白和对白，结果口型崩、情绪假。我们反过来定死三条铁律：</p>
+        <p>① <strong>全片零说教旁白</strong>，靠动作讲故事（顶碗、拱肉、撞杯、按爪），静音也能 100% 看懂；<br/>
+        ② <strong>全片只留 4 句极短人类台词</strong>（“哎！橘咕！” / “别动，逮住你啦！” / “天哪，怎么长了这么大个瘤子…” / “破了！快去急诊！”），避开 AI 长口型穿帮；<br/>
+        ③ <strong>声音留白给“真笑破冰”</strong>：术后撒欢时用全家一句真实大笑引爆 BGM 鼓点。</p>
+      </div>
+
+      <div class="panel">
+        <h3><span class="tag tag-mint">为什么这样设计</span> 双痛点埋雷 ➔ 精准回收闭环</h3>
+        <p>好剧本不是“一直惨”，而是<b>前面埋下的每一个具体物理痛点，后面都要用画面爽快还给观众</b>：</p>
+        <p>• <strong>痛点 1（走不稳）</strong>：S01 胸前巨瘤坠得摇摇晃晃 ➔ 回收于 S52 客厅撒欢狂奔 &amp; S57 公园轻盈领跑；<br/>
+        • <strong>痛点 2（吃不到）</strong>：S15 低头吃饭被巨瘤顶住碗沿 ➔ 回收于 S51 胸口平整埋头大口干饭；<br/>
+        • <strong>反转钩子</strong>：前 15 秒故意让冷峻爸爸举黑网兜俯冲制造“捕狗坏人”错觉，3 秒后妈妈哽咽揭网，情绪瞬间从揪心拉到融化。</p>
+      </div>
+
+      <div class="panel">
+        <h3><span class="tag tag-blue">这个剧本好在哪里</span> 极小体格撬动大救援</h3>
+        <p>观众为什么会记住“橘咕”这个 IP，而不只是记住一只可怜的流浪狗？</p>
+        <p>因为我们把<b>好莱坞“以小博大”的英雄弧光</b>装进了一只 10 厘米的小仓鼠身体里：它不是卖萌挂件，而是<strong>全剧每一次转折的行动发起者</strong>——第一个发现流浪狗、第一个递瓜子破冰、第一个教女孩捧手喂肉、凌晨拽袖失败后用身体撞翻 19 厘米金属保温杯救狗一命。<strong>“受阻再升级”</strong>让小体格爆发出巨大爽感与感动。</p>
+      </div>
+    </div>
+
+    <details class="drawer">
+      <summary>查看 EP01 剧本结构与全片 4 句精简台词原稿（直播按需展开）</summary>
+      <div class="drawer-body">【剧名】《橘咕的微光》EP01《它胸前挂着一块“石头”》
+【风格基调】100% 真实都市生活质感 · 手机纪实快切 · 95% 画面叙事 + 4 句短台词 + 1 声全家真笑破冰
+【核心主角】橘咕（10cm 银狐仓鼠）× 小石头（28cm 胸前挂 8cm 巨瘤的流浪田园小狗）
+
+一、全片仅保留的 4 句自然人声台词（严控字数，防 AI 口型崩坏）：
+  1. S05（1.4s）妈妈画外轻惊呼：“哎！橘咕！”（4字，约0.9s）
+  2. S08（1.6s）爸爸带笑调侃：“别动，逮住你啦！”（6字，约1.1s，从原12字砍半）
+  3. S10（2.2s）妈妈蹲下哽咽：“天哪……胸口怎么长了这么大个瘤子……”（14字，全片最强反转）
+  4. S29（1.8s）爸爸急促决断：“破了！快拿钥匙，去急诊！”（9字，约1.4s）
+  +  S52（1.8s）全家真实破冰大笑：“哈哈哈慢点跑！”（落笑瞬间 BGM 鼓点全开）
+
+二、6 段式 BGM 情绪与色温总控：
+  · 第一幕（00:00–00:25）6000K 阴天冷灰 ｜ 单音孤冷钢琴 → 反转后温柔大提琴
+  · 第二幕（00:25–00:49）3000K 客厅暖黄 ｜ 轻柔原声指弹吉他，突出烟火与笨拙温柔
+  · 第三幕（00:49–01:07）7500K 凌晨暗蓝 ｜ 低频心跳节拍 + 撞杯瞬间金属清脆实音
+  · 第四幕（01:07–01:38）5500K 医疗惨白 ｜ S37 抽空一切鼓点，仅留极轻缓大提琴长音
+  · 第五幕（01:38–01:55）4800K 清晨破晓 ｜ 弦乐回暖渐强，眼里重燃光亮
+  · 第六幕（01:55–02:14）4500K 午后暖金 ｜ 笑声引爆全乐队温暖高潮 → S60 钢琴单音留白淡出
+
+三、片尾落字（后期剪映添加，严禁 AI 生成乱码字）：
+  「它胸前的石头拿掉了。」
+  「小小的光，也能照亮一整条命。」</div>
+    </details>
+  </section>
+
+  <!-- 02 九维分镜提示词 -->
+  <section id="s2">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">02 · 9-DIMENSION STORYBOARD</span>
+        <h2 class="sec-title">九维分镜提示词 · 把剧本锁死成 AI 稳定出片指令</h2>
+      </div>
+      <p class="sec-note">直接拿文学剧本去生视频必崩。中间必须有一张“九维分镜表”，把情绪翻译成机位、景别、光影、起幅➔结果动作与资产编号。</p>
+    </div>
+
+    <div class="nine-d">
+      <div class="d-item"><div class="d-num">01</div><div><b>镜号与硬时长上限</b><span>单镜硬红线 ≤ 2.8s，均长 1.67s；用数字锁死“快切紧张 → 2.4s 骤静核爆”的呼吸感。</span></div></div>
+      <div class="d-item"><div class="d-num">02</div><div><b>剧情与镜头目的</b><span>每一镜只承担 1 个叙事任务（埋痛点 / 造悬念 / 给反应），没有废镜头。</span></div></div>
+      <div class="d-item"><div class="d-num">03</div><div><b>景别与构图锚点</b><span>明确主体在左还是在右（如诊室严守“狗在左、橘咕在右”），剪辑零跳轴。</span></div></div>
+      <div class="d-item"><div class="d-num">04</div><div><b>机位高度与运镜</b><span>贴地 15–22cm 宠物视角平视为主，拒绝高高在上的上帝俯拍，拉满代入感。</span></div></div>
+      <div class="d-item"><div class="d-num">05</div><div><b>场景环境编号</b><span>直接挂载 SCN-01..06 锁定空镜，杜绝 AI 自己乱换背景装修。</span></div></div>
+      <div class="d-item"><div class="d-num">06</div><div><b>色温与光影氛围</b><span>每镜标死 K 值色温（6000K/3000K/7500K/5500K/4500K），全片自带电影级调色弧光。</span></div></div>
+      <div class="d-item"><div class="d-num">07</div><div><b>动作表演（起点➔结果）</b><span>最重要的一维！只写「起点状态 ➔ 单一原子动作 ➔ 落幅结果」，杜绝 1.6s 塞 4 个动作。</span></div></div>
+      <div class="d-item"><div class="d-num">08</div><div><b>台词、动物声与 BGM</b><span>写明字数上限、静音或实录仓鼠轻吱、以及哪一帧切 BGM 鼓点。</span></div></div>
+      <div class="d-item"><div class="d-num">09</div><div><b>资产编号与防崩约束</b><span>强制标注 @CHR/@SCN/@PRP，并在高危镜头写明血渍/服装/步态防穿模规则。</span></div></div>
+    </div>
+
+    <div class="shot-grid">
+      <div class="shot-box">
+        <img src="media/frames/f03_net_twist.jpg" alt="S08 黑网兜假悬念" onclick="openLightbox('media/frames/f03_net_twist.jpg', 'S07–S08 黑网兜假悬念：严格遵循左➔右运动轴线与反差穿搭')" />
+        <div class="shot-info">
+          <div class="shot-top"><span class="tag tag-amber">S07–S10 · 悬念反转镜</span><span style="font-size:12px;color:var(--text-3)">1.6s + 2.2s</span></div>
+          <h4>黑网兜俯冲假反派 → 妈妈揭网 2.2s 哽咽反转</h4>
+          <p>第一幕严守<strong>左 ➔ 右</strong>运动轴线：小狗缩进右侧灌木、橘咕自左向右冲入、爸爸举黑网兜自左上罩向右下；S08 爸爸台词在三审时从 12 字砍到 6 字“别动，逮住你啦！”，留足从容停顿。</p>
+          <div class="shot-why"><strong>教学拆解：</strong>S10 是全片第一个放慢到 2.2s 的镜头，专门给妈妈哽咽台词和观众情绪急转弯留出呼吸空间。</div>
+        </div>
+      </div>
+
+      <div class="shot-box">
+        <img src="media/frames/f05_bowl_pain.jpg" alt="S15 胸瘤顶碗痛点" onclick="openLightbox('media/frames/f05_bowl_pain.jpg', 'S15 巨瘤顶碗特写：用 4.5cm 极浅白瓷碗的物理高度放大痛点')" />
+        <div class="shot-info">
+          <div class="shot-top"><span class="tag tag-mint">S15 · 无声痛点镜</span><span style="font-size:12px;color:var(--text-3)">1.8s · 贴地 15cm</span></div>
+          <h4>4.5cm 浅口白瓷碗 + 8cm 巨瘤：物理尺度的精准算计</h4>
+          <p>为什么我们专门把道具碗 <code>PRP-02</code> 锁成“高仅 4.5cm 极浅口”？因为小狗胸前 8cm 巨瘤一低头就会死死顶在白瓷碗沿上，嘴离温热狗粮只差 3 厘米却死活够不到！</p>
+          <div class="shot-why"><strong>教学拆解：</strong>最好的煽情不需要旁白喊“它好可怜”，只需要把两个道具的物理尺寸算准，观众一眼就破防。</div>
+        </div>
+      </div>
+
+      <div class="shot-box">
+        <img src="media/frames/f07_cone_tears.jpg" alt="S37 脖圈蓄泪核爆" onclick="openLightbox('media/frames/f07_cone_tears.jpg', 'S37 全片第一泪点核爆：2.4s 凝视 + 5500K 冷白光 + 抽空鼓点')" />
+        <div class="shot-info">
+          <div class="shot-top"><span class="tag tag-coral">S37 · 情绪核爆镜</span><span style="font-size:12px;color:var(--text-3)">2.4s · 全片最长单镜</span></div>
+          <h4>极快 ➔ 骤静：透明脖圈正脸蓄泪直视镜头</h4>
+          <p>前面 S32–S36 全是 1.4s–1.8s 高压快切，到 S37 突然把时长拉到 2.4s、鼓点彻底抽空，透明锥形脖圈像画框一样框住小狗蓄满泪光的眼睛，紧接 S38 橘咕隔圈按爪。</p>
+          <div class="shot-why"><strong>教学拆解：</strong>快切是铺垫，骤停才是核弹。全片最长的镜头必须留给最戳心窝的眼神特写。</div>
+        </div>
+      </div>
+
+      <div class="shot-box">
+        <img src="media/frames/f10_park_ride.jpg" alt="S57 公园暖阳骑背" onclick="openLightbox('media/frames/f10_park_ride.jpg', 'S57 治愈名场面：用 steady gentle trot 步态锁死仓鼠骑背不融化')" />
+        <div class="shot-info">
+          <div class="shot-top"><span class="tag tag-blue">S57 · 治愈名场面</span><span style="font-size:12px;color:var(--text-3)">1.8s · 4500K 暖金逆光</span></div>
+          <h4>如何让 AI 稳稳拍出“仓鼠骑在奔跑小狗背上”？</h4>
+          <p>三审时发现高危风险：如果写“小狗剧烈跳跃狂奔”，AI 会把 10cm 仓鼠直接“融化”进狗毛里！于是分镜强锁：小石头用<strong>平稳轻快小碎步（steady gentle trot）</strong>，橘咕坐肩胛后凹槽，双爪紧抓一小撮背毛，靠微风吹起呆毛制造飞驰感。</p>
+          <div class="shot-why"><strong>教学拆解：</strong>九维分镜不只是给导演看的，更是提前替 AI 排除“物理接触必崩点”的防火墙。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 资产图提取与图片提示词写法 -->
+  <section id="s3">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">03 · ASSET EXTRACTION &amp; IMAGE PROMPTS</span>
+        <h2 class="sec-title">资产图怎么做减法 · 图片提示词怎么写</h2>
+      </div>
+      <p class="sec-note">60 个镜头不代表要画 60 张图！我们用「3-Must / 3-Skip 准入法则」从剧本与分镜里精准提炼出 27 张核心资产图，既保一致性又不做无用功。</p>
+    </div>
+
+    <div class="dec-grid">
+      <div class="dec must">
+        <h4>✓ 3-Must 必做资产（锁定 27 张 = 15 角 + 7 景 + 5 物）</h4>
+        <ul>
+          <li><strong>跨多镜核心角色 &amp; 关键演变态（15 张）：</strong>橘咕 <code>CHR-01</code>；小石头 4 阶段状态 <code>CHR-02A/B/C/D</code>（街头带瘤 → 医院剃毛脖圈 → 术后护理衣 → 痊愈暖金蓬松）；爸妈萌萌按场次换装 <code>CHR-03/04/05</code>；原住民大黄与花花 <code>CHR-06A/B</code>。</li>
+          <li><strong>高复用与跨时段空间（7 张）：</strong>小区步道 <code>SCN-01</code>、客厅傍晚/凌晨双光态 <code>SCN-02A/B</code>、深夜主卧 <code>SCN-03</code>、医院诊室/住院笼 <code>SCN-05A/B</code>、生态公园 <code>SCN-06</code>。</li>
+          <li><strong>推动因果的核心道具（5 张）：</strong>黑抄网兜 <code>PRP-01</code>、4.5cm 浅口白瓷碗 <code>PRP-02</code>、19cm 银色保温杯 <code>PRP-03</code>、洁净/渗血双态毛毯 <code>PRP-04</code>、透明伊丽莎白脖圈 <code>PRP-05</code>。</li>
+        </ul>
+      </div>
+      <div class="dec skip">
+        <h4>✕ 3-Skip 坚决不做（省掉 50% 废图成本）</h4>
+        <ul>
+          <li><strong>路人与功能性配角不单做：</strong>街头路人（S02）、宠物医生/护士（S32–S43）全程虚焦或只露手与白大褂，直接写进视频提示词即可，避免抢主角风头。</li>
+          <li><strong>单镜过渡空间不单做：</strong>SUV 车内后座（S11–12）、医院红灯走廊（S44）、手术室门外均直接由视频模型顺着光影氛围生成，不做冗余空镜。</li>
+          <li><strong>无因果普通小物件不单做：</strong>瓜子仁、营养肉条、棉签、牵引绳、纸质手术单等日常消耗品直接文字描述，不浪费宝贵的垫图位（视频模型垫图位有限）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-label">图片提示词怎么写？—— 5 要素工业化构成公式 <span>（直接套用，解决 90% 的“串脸 / 比例乱 / 像假 3D”问题）</span></div>
+    <div class="formula">
+      <div class="f-step"><div class="fn">01 · 精准物理尺度</div><h4>锁死品种与厘米数</h4><p>绝不写“一只小狗”，必须写“体长28cm小型田园犬，胸前垂挂直径8cm深紫暗红巨瘤”；仓鼠锁死“体长10cm、毛色暖白带浅灰背线”。</p></div>
+      <div class="f-step"><div class="fn">02 · 跨阶段脸部锚词</div><h4>母体 ➔ 派生不串脸</h4><p>小石头从 <code>02A</code> 演变到 <code>02D</code> 时，开头必写“与 CHR-02A 保持 100% 一致的面部五官、大立耳与杏黄杂白毛色，仅胸口改为彻底平整清爽”。</p></div>
+      <div class="f-step"><div class="fn">03 · 标准构图模板</div><h4>三视图 &amp; 七维空镜</h4><p>角色统一「正面+纯侧+背面」淡灰棚拍三视图；道具统一「平视+斜45°+微距」；场景严格写「风格/光线/机位/景别/构图/画面/负面」且零人物。</p></div>
+      <div class="f-step"><div class="fn">04 · 光学与色温质感</div><h4>拒绝 3D 与网红磨皮</h4><p>全套统一“真实电影定妆照 / 原生智能手机实拍、真实皮肤毛孔与织物褶皱”，场景标死 6000K/3000K/7500K/5500K/4500K 色温。</p></div>
+      <div class="f-step"><div class="fn">05 · 负面排雷硬禁令</div><h4>堵死 AI 常见乱入</h4><p>结尾固定写死：“无3D卡通塑料感、无文字水印、无人物动物乱入（空镜）、无血腥惊悚或破旧老小区年代感”。</p></div>
+    </div>
+
+    <div class="sub-label">实战资产展柜 ① · 双主角与“小石头”四阶段跨状态锁定（点击放大看细节） <span>同一张脸，跨越 4 种身体与情绪状态</span></div>
+    <div class="asset-grid-5">
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-01_v1.jpg', 'CHR-01 橘咕（10cm 银狐仓鼠三视图 · 全剧行动发起者）')">
+        <img src="media/assets/characters/CHR-01_v1.jpg" alt="CHR-01 橘咕" />
+        <div class="asset-cap"><b>CHR-01 · 橘咕</b><span>10cm 银狐仓鼠 · 机灵守护者</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-02A_v1.jpg', 'CHR-02A 小石头·阶段1：街头带8cm巨瘤脏毛版（S01–S31）')">
+        <img src="media/assets/characters/CHR-02A_v1.jpg" alt="CHR-02A 小石头街头版" />
+        <div class="asset-cap"><b>CHR-02A · 街头巨瘤态</b><span>带 8cm 胸瘤与脏污长毛</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-02B_v1.jpg', 'CHR-02B 小石头·阶段2：医院剃毛溃红戴伊丽莎白脖圈版（S35–S40）')">
+        <img src="media/assets/characters/CHR-02B_v1.jpg" alt="CHR-02B 小石头医院脖圈版" />
+        <div class="asset-cap"><b>CHR-02B · 医院脖圈态</b><span>锁同一张脸 · 剃毛戴透明圈</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-02C_v1.jpg', 'CHR-02C 小石头·阶段3：术后穿淡蓝护理衣复苏版（S45–S53）')">
+        <img src="media/assets/characters/CHR-02C_v1.jpg" alt="CHR-02C 小石头术后护理衣版" />
+        <div class="asset-cap"><b>CHR-02C · 术后复苏态</b><span>穿淡蓝护理衣 · 胸口变平</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-02D_v1.jpg', 'CHR-02D 小石头·阶段4：彻底痊愈暖金蓬松版（S54–S59）')">
+        <img src="media/assets/characters/CHR-02D_v1.jpg" alt="CHR-02D 小石头痊愈版" />
+        <div class="asset-cap"><b>CHR-02D · 痊愈暖金态</b><span>脱护理衣 · 蓬松明朗大狗笑</span></div>
+      </div>
+    </div>
+
+    <div class="sub-label">实战资产展柜 ② · 家庭成员与多宠原住民（代表定妆） <span>按场景换装，但用“与母版 100% 一致”锁死人脸</span></div>
+    <div class="asset-grid-5">
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-03A_v1.jpg', 'CHR-03A 妈妈·街头驼色大衣版（另有居家/公园两套换装）')">
+        <img src="media/assets/characters/CHR-03A_v1.jpg" alt="CHR-03A 妈妈" />
+        <div class="asset-cap"><b>CHR-03A · 妈妈（街头）</b><span>驼色大衣 · 口袋专供橘咕探头</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-04A_v1.jpg', 'CHR-04A 爸爸·街头黑卫衣军绿夹克反差版（刻意酷拽用于黑网兜误导）')">
+        <img src="media/assets/characters/CHR-04A_v1.jpg" alt="CHR-04A 爸爸" />
+        <div class="asset-cap"><b>CHR-04A · 爸爸（反差装）</b><span>黑卫衣+军绿夹克 · 制造假悬念</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-05A_v1.jpg', 'CHR-05A 萌萌·8岁珊瑚粉卫衣版（居家喂食与深夜赴院）')">
+        <img src="media/assets/characters/CHR-05A_v1.jpg" alt="CHR-05A 萌萌" />
+        <div class="asset-cap"><b>CHR-05A · 萌萌（8岁）</b><span>珊瑚粉卫衣 · 温柔捧手喂食</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-06A_v1.jpg', 'CHR-06A 大黄·家中原收养中型中华田园黄犬')">
+        <img src="media/assets/characters/CHR-06A_v1.jpg" alt="CHR-06A 大黄" />
+        <div class="asset-cap"><b>CHR-06A · 大黄</b><span>原住民长兄犬 · 强化救助家庭感</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/characters/CHR-06B_v1.jpg', 'CHR-06B 花花·家中原收养缺耳尖胖三花猫（真实绝育剪耳细节）')">
+        <img src="media/assets/characters/CHR-06B_v1.jpg" alt="CHR-06B 花花" />
+        <div class="asset-cap"><b>CHR-06B · 花花</b><span>左耳剪耳三花猫 · 真实烟火气</span></div>
+      </div>
+    </div>
+
+    <div class="sub-label">实战资产展柜 ③ · 核心空镜场景（七维静态）与 5 大因果道具 <span>空镜绝不出现人物动物；道具精准锁死物理尺寸与演变态</span></div>
+    <div class="asset-grid-5">
+      <div class="asset-card" onclick="openLightbox('media/assets/scenes/SCN-01_v1.jpg', 'SCN-01 现代小区步道与蓝灰环保分类亭（6000K 阴天冷光）')">
+        <img src="media/assets/scenes/SCN-01_v1.jpg" alt="SCN-01 小区步道" />
+        <div class="asset-cap"><b>SCN-01 · 小区步道</b><span>6000K 阴天冷灰 · 灌木墙角</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/scenes/SCN-02A_v1.jpg', 'SCN-02A 现代三口之家暖光客厅（3000K 傍晚暖灯）')">
+        <img src="media/assets/scenes/SCN-02A_v1.jpg" alt="SCN-02A 暖光客厅" />
+        <div class="asset-cap"><b>SCN-02A · 暖光客厅</b><span>3000K 烟火暖光 · 茶几仓鼠笼</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/scenes/SCN-02B_v1.jpg', 'SCN-02B 同位熄灯暗蓝客厅（7500K 凌晨两点冷月光）')">
+        <img src="media/assets/scenes/SCN-02B_v1.jpg" alt="SCN-02B 深夜客厅" />
+        <div class="asset-cap"><b>SCN-02B · 深夜暗蓝客厅</b><span>同机位熄灯 · 7500K 压抑冷蓝</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/scenes/SCN-05A_v1.jpg', 'SCN-05A 24小时宠物医院诊疗室（5500K 惨白医疗冷光）')">
+        <img src="media/assets/scenes/SCN-05A_v1.jpg" alt="SCN-05A 医院诊室" />
+        <div class="asset-cap"><b>SCN-05A · 医院诊疗室</b><span>5500K 惨白冷光 · 不锈钢诊台</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/scenes/SCN-06_v1.jpg', 'SCN-06 现代城市生态公园栈道（4500K 午后暖金逆光）')">
+        <img src="media/assets/scenes/SCN-06_v1.jpg" alt="SCN-06 生态公园" />
+        <div class="asset-cap"><b>SCN-06 · 城市生态公园</b><span>4500K 暖金逆光 · 终章栈道</span></div>
+      </div>
+    </div>
+
+    <div class="asset-grid-5" style="margin-top:12px;">
+      <div class="asset-card" onclick="openLightbox('media/assets/props/PRP-01_v1.jpg', 'PRP-01 黑色柔性长杆宠物抄网兜（反差悬念核心道具）')">
+        <img src="media/assets/props/PRP-01_v1.jpg" alt="PRP-01 抄网兜" />
+        <div class="asset-cap"><b>PRP-01 · 黑色抄网兜</b><span>110cm 长杆 · 制造抓捕反转</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/props/PRP-02_v1.jpg', 'PRP-02 浅口白色陶瓷宠物碗（高仅 4.5cm · 精准放大顶碗痛点）')">
+        <img src="media/assets/props/PRP-02_v1.jpg" alt="PRP-02 浅口白瓷碗" />
+        <div class="asset-cap"><b>PRP-02 · 4.5cm 浅口碗</b><span>盛泡软狗粮碎鸡肉 · 顶碗锚点</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/props/PRP-03_v1.jpg', 'PRP-03 银色拉丝不锈钢保温杯（高 19cm · 与 10cm 仓鼠形成 2:1 尺度张力）')">
+        <img src="media/assets/props/PRP-03_v1.jpg" alt="PRP-03 保温杯" />
+        <div class="asset-cap"><b>PRP-03 · 19cm 保温杯</b><span>2:1 尺度张力 · 撞地报警神器</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/props/PRP-04_v1.jpg', 'PRP-04 浅米色法兰绒宠物毛毯（洁净温暖态 & 深夜渗血演变态双版对照）')">
+        <img src="media/assets/props/PRP-04_v1.jpg" alt="PRP-04 双态毛毯" />
+        <div class="asset-cap"><b>PRP-04 · 双态法兰绒毯</b><span>洁净态 ➔ 凌晨渗血演变态</span></div>
+      </div>
+      <div class="asset-card" onclick="openLightbox('media/assets/props/PRP-05_v1.jpg', 'PRP-05 透明硬质塑料伊丽莎白脖圈（视觉画框放大蓄泪眼神）')">
+        <img src="media/assets/props/PRP-05_v1.jpg" alt="PRP-05 透明脖圈" />
+        <div class="asset-cap"><b>PRP-05 · 透明脖圈</b><span>天然眼神画框 · 核爆泪点道具</span></div>
+      </div>
+    </div>
+
+    <details class="drawer">
+      <summary>查看真实生图提示词原稿示范（角色派生 + 道具双态 + 七维空镜）</summary>
+      <div class="drawer-body">【示范 1 · 跨阶段角色派生（CHR-02B 医院剃毛脖圈态）】
+与 CHR-02A 保持 100% 完全一致的面部五官、大立耳、体型比例与杏黄杂白长毛特征的小型中华田园犬（体长约 28 厘米）；但颈部稳稳戴着一只小型犬专用锥台形透明硬质塑料伊丽莎白脖圈（白边包边），胸口巨瘤及周边一圈长毛已被医用剃毛器剃净，露出暗紫偏红且有轻微暗红渗痕的肿胀皮肤（克制写实医疗质感，无血腥恐怖感）；大眼睛蓄满委屈克制的湿润泪光；标准动物角色设定三视图（正面/纯正左侧面/背面），极简纯色淡灰背景，棚拍无影软光均匀照明，超高清真实动物摄影质感，无 3D 卡通感，无任何文字水印。
+
+【示范 2 · 道具双态演变（PRP-04 浅米色法兰绒毛毯）】
+一条日常家用厚实柔软的长方形宠物法兰绒小毛毯（90×70cm），高密度短毛珊瑚绒压暗格纹路；画面采用左右双版本对照展示：左侧为【版本A·洁净温暖态】纯净柔和浅米白色；右侧为【版本B·深夜渗血演变态】同一条毛毯中央偏右自然晕染开一块直径约 15cm、中心深暗红、外沿呈淡淡红褐色不规则渗透羽化边缘的湿润血渍（克制写实，真实织物吸水浸润质感）；纯淡灰干净底板，棚拍无影柔光，超高清实拍织物微距摄影质感，无文字水印。
+
+【示范 3 · 七维静态空镜（SCN-01 小区步道与蓝灰分类亭）】
+- 【风格】：现代中国都市真实纪实微电影摄影，原生智能手机实拍生活质感，杜绝廉价滤镜与破旧老小区年代感。
+- 【光线】：白天阴天厚云层漫射冷调自然光，色温约 6000K，光线均匀偏冷寂寥，地面微潮呈柔和漫反射冷光。
+- 【机位】：低机位贴近地面约 20 厘米高度，平视微俯 3 度角，视平线位于画面下三分之一处。
+- 【景别】：全景偏中远景干净空镜。
+- 【构图】：左侧花岗岩人行步道向纵深延伸形成引导线，右侧中景为蓝灰智能环保分类亭与冬青灌木带，二者交界阴影墙角位于右下方视觉焦点。
+- 【核心画面】：浅灰微潮花岗岩地砖，左侧远景现代高层住宅底商与玻璃便利店，右侧修剪方正冬青灌木与蓝灰双色不锈钢环保分类亭，墙角散布几片干枯树叶，整条街区干净现代且空无一人。
+- 【负面约束】：严禁出现任何行人、动物、宠物、动态模糊、广角畸变、破旧红砖老瓦房、脏乱差垃圾堆、卡通风格及任何文字水印。</div>
+    </details>
+  </section>
+
+  <!-- 04 视频提示词写法、分段逻辑与避坑 -->
+  <section id="s4">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">04 · VIDEO PROMPTS &amp; 12-SEGMENT PIPELINE</span>
+        <h2 class="sec-title">视频提示词怎么写 · 为什么分 12 段 · 实战避坑</h2>
+      </div>
+      <p class="sec-note">拿到 27 张资产图后，不要一段生成 30 秒，也不要一镜一段硬拼。我们用“互斥状态切段法”把 60 个镜头拆成 12 段（每段 7–15 秒），再套入五段式视频提示词公式。</p>
+    </div>
+
+    <div class="sub-label">视频提示词怎么写？—— 5 段式工业化结构公式 <span>（直接适用于 Seedance / MAGI-2 / 可灵等多镜连拍模型）</span></div>
+    <div class="formula">
+      <div class="f-step"><div class="fn">PART 01</div><h4>风格与光影锚定</h4><p>开头先锁死画幅（16:9 1080p）、手机纪实呼吸微抖质感、本段色温（如 6000K 阴天 / 5500K 诊室冷白）与浅景深。</p></div>
+      <div class="f-step"><div class="fn">PART 02</div><h4>主体与 @参考图绑定</h4><p>把每张参考图编号写明（如图1=橘咕、图2=小石头、图3=小区步道），本段只挂 3–5 张刚需图，防止模型注意力分散。</p></div>
+      <div class="f-step"><div class="fn">PART 03</div><h4>声音、台词与原生音效</h4><p>写死环境底噪 + 精准台词（按 0.3s/字严控防截断）+ 声学直描动物真声（“极轻弱真实的仓鼠吱声”），并明确禁绝乱配狗叫。</p></div>
+      <div class="f-step"><div class="fn">PART 04</div><h4>逐镜时间轴（起点➔结果）</h4><p>每段拆 4–6 个镜号，每镜写精确时间段（如 0.0-2.6s）、景别机位与 1 个原子动作，单镜绝不超过 2.8 秒，快切自带电影感。</p></div>
+      <div class="f-step"><div class="fn">PART 05</div><h4>物理与安全限制条件</h4><p>写明防穿模、防衣服串色、医疗伤口远景虚焦脱敏保过审、以及“无字幕无水印无画外解说”。</p></div>
+    </div>
+
+    <div class="sub-label">全片分了几段？—— 12 段互斥状态切分总览（共 60 镜 · 原始生成 135.4s ➔ 精剪成片 133.7s） <span>核心原则：换空间必切段、换色温必切段、主角换状态（带瘤/脖圈/术后/痊愈）绝不混在同一段！</span></div>
+    <div class="seg-grid">
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-01</span><span class="seg-dur">11s · S01–S05</span></div><h5>街头巨瘤与橘咕钻袋</h5><p>6000K 阴天步道 · 建立痛点 + 路人冷漠 + 橘咕钻袋发现</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-02</span><span class="seg-dur">11s · S06–S10</span></div><h5>墙角对视与黑网反转</h5><p>爸爸黑网兜假抓捕 + 妈妈 2.2s 哽咽揭网大反转</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-03</span><span class="seg-dur">10s · S11–S14</span></div><h5>车内递瓜子与初入暖家</h5><p>切入暖色空间 · 递瓜子破冰 + 大黄花花接纳 + 萌萌端碗</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-04</span><span class="seg-dur">12s · S15–S19</span></div><h5>胸瘤顶碗与橘咕破局</h5><p>顶碗够不着饭 + 橘咕拍手拱肉，教萌萌高捧手心喂食</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-05</span><span class="seg-dur">11s · S20–S24</span></div><h5>吃下第一口 ➔ 凌晨渗血</h5><p>3000K 暖光急转 7500K 凌晨 2 点暗蓝 · 橘咕越狱寻血</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-06</span><span class="seg-dur">14s · S25–S30</span></div><h5>踩血惊呼与撞杯急救</h5><p>拽爸爸袖口失败 ➔ 撞翻 19cm 保温杯惊醒全家连夜出门</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-07</span><span class="seg-dur">10s · S31–S35</span></div><h5>急诊飞驰与冷白剃毛</h5><p>切 5500K 医院诊室 · 医生检视、剃毛（安全虚焦脱敏）</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-08</span><span class="seg-dur">12s · S36–S40</span></div><h5>脖圈蓄泪核爆与按爪</h5><p>全片情绪巅峰 · 2.4s 蓄泪直视镜头 + 橘咕隔圈按爪安抚</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-09</span><span class="seg-dur">11s · S41–S44</span></div><h5>推入手术室与红灯守夜</h5><p>爸爸签字 + 妈妈拭泪 + 红灯长廊外全家与橘咕并肩守候</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-10</span><span class="seg-dur">12s · S45–S49</span></div><h5>清晨复苏与眼里重燃光</h5><p>切 CHR-02C 术后护理衣 · 4800K 晨光观察笼重燃星光</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-11</span><span class="seg-dur">11s · S50–S54</span></div><h5>大口干饭、撒欢与邀玩</h5><p>回收顶碗/走不稳痛点 + 全家大笑破冰 + 脱衣邀玩鞠躬</p></div>
+      <div class="seg-card"><div class="seg-top"><span class="seg-id">SEG-12</span><span class="seg-dur">14s · S55–S60</span></div><h5>公园暖阳骑背与鼻尖轻碰</h5><p>切 CHR-02D 痊愈版 + 4500K 生态公园骑背领跑 + 树影落字</p></div>
+    </div>
+
+    <div class="sub-label">真实踩坑与 V1 ➔ V2 修正复盘（最值钱的实战干货） <span>不是理论推演，是第一版出片抽检后亲手修掉的 4 个高频翻车点</span></div>
+    <div class="pit-grid">
+      <div class="pit">
+        <h4>坑 01 · 路人跟妈妈撞衫，观众认错人（S02）</h4>
+        <div class="pit-bad"><strong>V1 翻车现场：</strong>只写了“路人冷漠走过”，模型随手给路人穿了浅棕大衣，跟后面穿驼色大衣的妈妈完全撞衫，剪在一起极其跳戏。</div>
+        <div class="pit-fix"><strong>V2 修正方案：</strong>在提示词里硬锁定“穿深炭灰/藏青深色羽绒服与牛仔裤的冷漠路人”，与主角妈妈的温暖驼色大衣彻底拉开色相。</div>
+      </div>
+
+      <div class="pit">
+        <h4>坑 02 · AI 擅自脑补“汪汪狗叫”，毁掉无声隐忍感（S03 / S09）</h4>
+        <div class="pit-bad"><strong>V1 翻车现场：</strong>提示词没明说禁狗叫，模型一看到流浪狗缩角落就自动配出刺耳吠叫和嚎叫，彻底破坏了小石头“懂事隐忍、不哭不闹”的人设。</div>
+        <div class="pit-fix"><strong>V2 修正方案：</strong>在声音栏与限制栏双重锁死“小狗全程零吠叫、零嚎叫，仅极微弱紧张鼻息声”，情绪张力瞬间翻倍。</div>
+      </div>
+
+      <div class="pit">
+        <h4>坑 03 · 1.6 秒塞 12 字台词被切嘴 + 仓鼠叫变成电子口哨</h4>
+        <div class="pit-bad"><strong>V1 翻车现场：</strong>爸爸原台词 12 个字在 1.6s 里像念经还被截断尾音；写“清脆吱吱声”被模型听成了廉价电子玩具哨音。</div>
+        <div class="pit-fix"><strong>V2 修正方案：</strong>人声严格按 0.3s/字压缩（12字砍成 6 字“别动，逮住你啦！”）；仓鼠叫改为挂载 2.5s 真实动物实录采样 + 声学描述“极轻细真实的啮齿类喉部轻吱”。</div>
+      </div>
+
+      <div class="pit">
+        <h4>坑 04 · 单镜塞太多动作导致穿模鬼畜（S12 / S28 / S57）</h4>
+        <div class="pit-bad"><strong>V1 翻车现场：</strong>1.6 秒里同时写“双爪挤脸颊+吐瓜子+推瓜子+小狗转眼珠”，前爪直接畸变；骑背镜写“狂奔”，仓鼠直接融进狗背里。</div>
+        <div class="pit-fix"><strong>V2 修正方案：</strong>起幅前移（瓜子已在爪前，只做“低头拱推 2cm”单动作）；骑背锁死 <code>steady gentle trot</code> 平稳小碎步 + 双爪抓毛接触点，一次稳出片！</div>
+      </div>
+    </div>
+
+    <details class="drawer">
+      <summary>查看真实 MAGI-2 V2 视频提示词原稿示范（SEG-01 街头开场 &amp; SEG-08 脖圈泪点核爆）</summary>
+      <div class="drawer-body">═══════════════════════════════════════════════════════
+【SEG-01 · 街头巨瘤初遇与橘咕钻袋发现（11 秒 · 含 S01–S05）】
+参考图：图1=CHR-02A(街头巨瘤小狗) | 图2=CHR-01(橘咕) | 图3=CHR-03A(妈妈) | 图4=SCN-01(小区步道)
+═══════════════════════════════════════════════════════
+【风格与光影】16:9 现代中国都市真实纪实微电影摄影，原生智能手机贴地跟拍质感，轻微自然呼吸晃动；白天阴天 6000K 冷灰漫射光，地面微潮反光，绝无廉价滤镜与 3D 塑料感。
+【主体与参考】严格保持图1小石头（胸前 8cm 暗紫巨瘤、脏污长毛）、图2橘咕（10cm 银狐仓鼠）、图3妈妈（驼色长风衣）与图4小区步道及蓝灰环保分类亭 100% 一致。
+【声音及音效】城市阴天微风与稀疏远车环境底噪；小石头全程零吠叫零呜咽，仅轻微爪踩石板摩擦声；4.2s 起出现极轻细真实的仓鼠鼻尖嗅闻声；8.8s 妈妈画外自然短呼：“哎！橘咕！”。
+【分镜时间轴】
+- 0.0-2.6s（S01 低机位贴地平视中景）：图4花岗岩步道上，图1小石头艰难地自左向右慢走，胸前巨瘤沉重左右轻晃，步履蹒跚摇晃。
+- 2.6-4.4s（S02 贴地仰拍虚焦前景）：两名穿深炭灰/藏青深色羽绒服的路人从图1身旁冷漠快步跨过，零停留，图1受惊本能缩身往右侧退让。
+- 4.4-6.4s（S03 墙角阴暗低机位近景）：图1独自蜷缩进图4蓝灰分类亭与冬青灌木夹角的潮湿阴影墙角，湿润脏毛微微发抖，安静忍痛。
+- 6.4-8.4s（S04 跟随中近景）：图3穿驼色风衣的妈妈走过步道，外衣大口袋边缘突然探出图2橘咕的小脑袋，粉鼻头急促抽动嗅向右侧灌木。
+- 8.4-11.0s（S05 贴地快跟特写）：图2灵巧翻出口袋落地，迈开小短腿自左向右敏捷冲进右侧冬青灌木缝隙，后景妈妈脚步一顿俯身轻惊呼：“哎！橘咕！”。
+【限制条件】严禁路人穿驼色/米色衣服与妈妈撞衫；严禁小石头发出任何狗叫声；无字幕、无水印、无画面文字。
+
+═══════════════════════════════════════════════════════
+【SEG-08 · 医院伊丽莎白脖圈蓄泪核爆与隔圈按爪（12 秒 · 含 S36–S40）】
+参考图：图1=CHR-02B(医院剃毛脖圈小狗) | 图2=CHR-01(橘咕) | 图3=CHR-03B(妈妈) | 图4=SCN-05A(医院诊室) | 图5=PRP-05(透明脖圈)
+═══════════════════════════════════════════════════════
+【风格与光影】16:9 真实手机纪实微电影摄影，5500K 宠物医院诊室惨白冰冷 LED 顶光，不锈钢诊台冷冽反光，极浅景深聚焦眼神，克制真实零煽情摆拍感。
+【主体与参考】严格保持图1小石头戴图5透明白边伊丽莎白脖圈、胸口已剃毛状态（伤口处自然柔焦克制处理），图2橘咕、图3妈妈与图4诊室 100% 一致；全程严守小狗在左、橘咕在右空间轴线。
+【声音及音效】诊室空调低频微鸣与极其安静的空气底噪；0.0-4.8s 抽空一切节奏声，仅极其微弱隐忍的呼气声；6.2s 橘咕极轻细温柔的一声真实“吱……”。
+【分镜时间轴】
+- 0.0-2.2s（S36 侧面近景）：图4不锈钢诊台上，刚戴上透明脖圈的图1僵硬低着头，小耳朵紧贴向后，安静克制不挣扎。
+- 2.2-5.0s（S37 核爆正面极近特写 · 全片核心泪点）：镜头极其缓慢柔和前推，透明脖圈圆框如画框般框住图1正脸，它缓缓抬起湿润清澈的大眼睛直视镜头，下眼睑微微蓄满晶莹泪光，不哭不闹却让人心碎。
+- 5.0-7.6s（S38 双主体微距近景）：镜头保持狗在左、仓鼠在右；右侧萌萌双手轻托着图2凑近，图2探身将两只粉嫩小前爪轻轻按在透明脖圈外沿上，温柔轻唤一声“吱……”，左侧图1眼珠缓缓转向橘咕。
+- 7.6-10.0s（S39 侧面中近景）：图3妈妈再也绷不住，红着眼眶微微颤抖着把戴脖圈的图1轻轻揽进怀里，下巴抵在它头顶无声落泪。
+- 10.0-12.0s（S40 过肩近景）：诊室角落爸爸眉头紧锁，眼神坚毅接过医生递来的白色纸质单据，落笔准备签字。
+【限制条件】严禁任何血腥恐怖特写（伤口区域保持自然柔焦克制）；严禁小狗吠叫或夸张嚎叫；严禁纸面出现清晰乱码文字；无字幕无水印。</div>
+    </details>
+  </section>
+
+  <!-- 05 复盘心法 -->
+  <section id="s5">
+    <div class="sec-head">
+      <div>
+        <span class="sec-no">05 · MASTERCLASS TAKEAWAYS</span>
+        <h2 class="sec-title">直播收尾 · 6 条可以直接复刻的实战心法</h2>
+      </div>
+      <p class="sec-note">把这一套流程套到你自己的萌宠 IP、情感短片或品牌故事里，只要守住这 6 条，成片率与完播率会直接上一个台阶。</p>
+    </div>
+
+    <div class="master-close">
+      <h3>好 AI 短片不是“抽卡抽出来的”，是“设计出来的”</h3>
+      <div class="takeaways">
+        <div class="tk"><b>1. 剧本先做减法，95% 靠动作说话</b><p>删掉口播说教，全片只留 3–5 句短人声。把情绪藏在“顶碗吃不到”“拽袖改撞杯”“隔圈按爪”这些静音也能看懂的具体动作里。</p></div>
+        <div class="tk"><b>2. 痛点必须成对出现：埋雷 ➔ 回收</b><p>前面观众有多揪心（走不稳、够不着碗），后面回收就有多爽（大口干饭、公园领跑）。情绪闭环决定了点赞和转发率。</p></div>
+        <div class="tk"><b>3. 快切铺情绪，骤停放核弹</b><p>平时 1.5s–1.8s 快切拉满沉浸感，到最戳心的一镜突然拉长到 2.4s 并抽空鼓点——节奏落差才是眼泪的开关。</p></div>
+        <div class="tk"><b>4. 资产图严守 3-Must / 3-Skip</b><p>只锁跨多镜的主角演变态、高复用空镜和因果道具；路人与单镜小物件绝不多画，把算力和垫图位留给真正的主角。</p></div>
+        <div class="tk"><b>5. 互斥状态绝不混在同一段视频里</b><p>换空间、换色温、主角换状态（带瘤/脖圈/术后/痊愈）一律独立切段，每段 7–15 秒、单镜只写 1 个原子动作，穿模率直降 80%。</p></div>
+        <div class="tk"><b>6. 声画分治，后期兜底别死磕抽卡</b><p>动物叫声挂真实 2.5s 采样、片尾字幕和 BGM 情绪曲线全部留到剪映精修——用 AI 做最擅长的画面，用导演思维掌控最终交付。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  《橘咕的微光》EP01《它胸前挂着一块“石头”》· 直播授课全流程拆解工作台 ｜ 所有切片与关键帧均实抽自最终 2K 成片
+</footer>
+
+<!-- 全屏图片灯箱 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+  function switchClip(btn, src, poster, title, range, desc) {
+    document.querySelectorAll('.reel-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = document.getElementById('mainPlayer');
+    v.pause();
+    v.src = src;
+    v.poster = poster;
+    v.load();
+    v.play().catch(() => {});
+    document.getElementById('clipTitle').textContent = title;
+    document.getElementById('clipRange').textContent = range;
+    document.getElementById('clipDesc').textContent = desc;
+  }
+
+  function openLightbox(src, cap) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCap').textContent = cap || '';
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
